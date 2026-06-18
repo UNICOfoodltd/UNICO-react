@@ -1,0 +1,825 @@
+node_modules
+dist
+.env
+.env.local
+*.local
+.DS_Store
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>מערכת HACCP</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+{
+  "name": "haccp-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.2"
+  }
+}
+
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  base: './',
+  build: { outDir: 'dist', assetsDir: 'assets' }
+})
+
+:root{--primary:#0d3b66;--pl:#1a5a9a;--accent:#f7b731;--success:#1a7a4a;--danger:#b00020;--warning:#e67e00;--bg:#f0f4f8;--card:#fff;--border:#d0dbe8;--text:#1a1a2e;--muted:#6b7a8d;--sw:220px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);direction:rtl;font-size:14px}
+#app-root{display:flex;min-height:100vh}
+.sidebar{width:var(--sw);background:var(--primary);color:#fff;display:flex;flex-direction:column;position:fixed;top:0;right:0;height:100vh;z-index:100;overflow-y:auto}
+.sidebar .logo{padding:18px 16px 12px;border-bottom:1px solid rgba(255,255,255,.12);font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.sidebar nav a{display:flex;align-items:center;gap:10px;padding:10px 18px;color:rgba(255,255,255,.8);text-decoration:none;cursor:pointer;transition:background .15s;border-right:3px solid transparent;font-size:.88rem;border-left:none;background:none}
+.sidebar nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.sidebar nav a.active{background:rgba(255,255,255,.15);color:#fff;border-right-color:var(--accent)}
+.nav-section{padding:6px 18px 2px;font-size:.7rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.cfg-btn{padding:11px 18px;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.7);cursor:pointer;font-size:.85rem;display:flex;align-items:center;gap:8px}
+.cfg-btn:hover{color:#fff;background:rgba(255,255,255,.05)}
+.main{margin-right:var(--sw);flex:1;padding:22px;min-height:100vh}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.pt{font-size:1.35rem;font-weight:700;color:var(--primary)}
+.ps{color:var(--muted);font-size:.83rem;margin-top:2px}
+.card{background:var(--card);border-radius:10px;border:1px solid var(--border);padding:18px 20px;box-shadow:0 1px 6px rgba(0,0,0,.06);margin-bottom:16px}
+.ct{font-weight:600;font-size:.98rem;margin-bottom:12px;color:var(--primary)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.sc{background:var(--card);border-radius:10px;padding:14px 16px;border:1px solid var(--border)}
+.sc .n{font-size:1.9rem;font-weight:700;line-height:1.1}
+.sc .l{font-size:.76rem;color:var(--muted);margin-top:3px}
+.sc.g .n{color:var(--success)}.sc.r .n{color:var(--danger)}.sc.o .n{color:var(--warning)}.sc.b .n{color:var(--primary)}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:7px;border:none;cursor:pointer;font-size:.86rem;font-weight:500;transition:opacity .15s;font-family:inherit}
+.btn:hover{opacity:.85}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.bp{background:var(--primary);color:#fff}.ba{background:var(--accent);color:#333}.bs{background:var(--success);color:#fff}.bd{background:var(--danger);color:#fff}.bo{background:transparent;border:1px solid var(--border);color:var(--text)}
+.bsm{padding:4px 9px!important;font-size:.78rem!important}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--primary);color:#fff;padding:8px 11px;text-align:right;font-size:.8rem;font-weight:500;white-space:nowrap}
+td{padding:8px 11px;border-bottom:1px solid #eaeff5;font-size:.85rem;vertical-align:middle}
+tr:hover td{background:#f5f8ff}
+.er td{text-align:center;color:var(--muted);padding:24px}
+.badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:20px;font-size:.73rem;font-weight:500}
+.bg{background:#e6f9f0;color:var(--success)}.br2{background:#fdecea;color:var(--danger)}.bo2{background:#fff3e0;color:var(--warning)}.bb{background:#e3f0ff;color:var(--pl)}.bgr{background:#f0f0f0;color:#555}
+.fg{margin-bottom:12px}
+.fl{display:block;font-size:.81rem;font-weight:600;margin-bottom:4px;color:#444}
+.fc{width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:7px;font-size:.88rem;font-family:inherit;background:#fff;color:var(--text)}
+.fc:focus{outline:none;border-color:var(--pl);box-shadow:0 0 0 3px rgba(26,90,154,.1)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:600px){.fg2,.fg3{grid-template-columns:1fr}}
+.mo-overlay{display:flex;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;align-items:center;justify-content:center}
+.md{background:#fff;border-radius:12px;padding:24px;width:92%;max-width:580px;max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.18)}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mt{font-size:1.08rem;font-weight:700;color:var(--primary)}
+.mc{background:none;border:none;font-size:1.3rem;cursor:pointer;color:#666}
+.mf{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;padding-top:12px;border-top:1px solid var(--border)}
+.sp{border:3px solid #e0e8f4;border-top-color:var(--primary);border-radius:50%;width:26px;height:26px;animation:spin .7s linear infinite;margin:18px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.alert{padding:9px 13px;border-radius:7px;font-size:.86rem;margin-bottom:12px;display:flex;align-items:flex-start;gap:7px}
+.ai{background:#e3f0ff;color:var(--pl);border:1px solid #b3d4f8}
+.aw{background:#fff3e0;color:var(--warning);border:1px solid #ffd699}
+.ar{background:#fdecea;color:var(--danger);border:1px solid #f5c6cb}
+.as{background:#e6f9f0;color:var(--success);border:1px solid #9dd6b5}
+.cbg{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}
+.cbg label{display:flex;align-items:center;gap:4px;background:#f5f7fa;border:1px solid var(--border);padding:4px 9px;border-radius:6px;cursor:pointer;font-size:.83rem}
+.fill-prog{background:#e0e8f4;border-radius:6px;height:6px;margin-bottom:16px;overflow:hidden}
+.fill-pb{background:var(--primary);height:100%;border-radius:6px;transition:width .3s}
+.fill-q{font-size:1rem;font-weight:600;margin-bottom:14px;color:var(--primary)}
+.ao{display:flex;align-items:center;gap:9px;padding:9px 13px;border:2px solid var(--border);border-radius:8px;cursor:pointer;margin-bottom:8px;background:none;width:100%;text-align:right;font-family:inherit;font-size:.9rem}
+.ao.sel{border-color:var(--primary);background:#e8f0fe}
+.devbox{background:#fdecea;border:1px solid #f5c6cb;border-radius:8px;padding:11px;margin-top:10px}
+@media(max-width:700px){.sidebar{width:58px}.sidebar nav a span,.sidebar .logo span,.nav-section,.cfg-btn span{display:none}.main{margin-right:58px;padding:12px}}
+
+import { useState, useEffect } from 'react';
+import { useApp, td, mago } from './context/AppContext';
+import Sidebar from './components/Sidebar';
+import Dashboard from './components/pages/Dashboard';
+import Users from './components/pages/Users';
+import CCPs from './components/pages/CCPs';
+import Forms from './components/pages/Forms';
+import Tasks from './components/pages/Tasks';
+import Fill from './components/pages/Fill';
+import History from './components/pages/History';
+import ConfigModal from './components/modals/ConfigModal';
+import CCPModal from './components/modals/CCPModal';
+import FormModal from './components/modals/FormModal';
+import TaskModal from './components/modals/TaskModal';
+import FillModal from './components/modals/FillModal';
+import NewUserModal from './components/modals/NewUserModal';
+import WAModal from './components/modals/WAModal';
+
+export default function App() {
+  const { cfg, saveCfg } = useApp();
+  const [page, setPage] = useState('dash');
+  const [modal, setModal] = useState(null); // { type, data }
+
+  useEffect(() => {
+    // Read URL params (iframe embed support)
+    const p = new URLSearchParams(window.location.search);
+    if (p.get('apiurl')) saveCfg({ ...cfg, url: decodeURIComponent(p.get('apiurl')) });
+    if (p.get('date')) saveCfg({ ...cfg, date: p.get('date') });
+    if (p.get('page')) setPage(p.get('page'));
+    // Auto-open config if no URL
+    if (!cfg.url) setTimeout(() => setModal({ type: 'config' }), 400);
+  }, []);
+
+  const open = (type, data = null) => setModal({ type, data });
+  const close = () => setModal(null);
+
+  return (
+    <div id="app-root">
+      <Sidebar page={page} setPage={setPage} openCfg={() => open('config')} />
+      <main className="main">
+        {page === 'dash'  && <Dashboard openCfg={() => open('config')} />}
+        {page === 'users' && <Users openNewUser={() => open('newuser')} openWA={id => open('wa', id)} />}
+        {page === 'ccps'  && <CCPs openCCP={id => open('ccp', id)} />}
+        {page === 'forms' && <Forms openForm={id => open('form', id)} />}
+        {page === 'tasks' && <Tasks openTask={id => open('task', id)} />}
+        {page === 'fill'  && <Fill openFill={fid => open('fill', fid)} />}
+        {page === 'hist'  && <History />}
+      </main>
+
+      {modal?.type === 'config'  && <ConfigModal onClose={close} />}
+      {modal?.type === 'ccp'     && <CCPModal editId={modal.data} onClose={close} />}
+      {modal?.type === 'form'    && <FormModal editId={modal.data} onClose={close} />}
+      {modal?.type === 'task'    && <TaskModal editId={modal.data} onClose={close} />}
+      {modal?.type === 'fill'    && <FillModal formId={modal.data} onClose={close} />}
+      {modal?.type === 'newuser' && <NewUserModal onClose={close} />}
+      {modal?.type === 'wa'      && <WAModal userId={modal.data} onClose={close} />}
+    </div>
+  );
+}
+
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App'
+import { AppProvider } from './context/AppContext'
+import './App.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <AppProvider>
+      <App />
+    </AppProvider>
+  </React.StrictMode>
+)
+
+import { useApp } from '../context/AppContext';
+
+const NAV = [
+  { id: 'dash',  icon: '📊', label: 'לוח בקרה' },
+  { id: 'users', icon: '👥', label: 'משתמשים' },
+  { id: 'ccps',  icon: '📍', label: 'נקודות CCP' },
+  { id: 'forms', icon: '📋', label: 'טפסים' },
+  { id: 'tasks', icon: '✏️', label: 'משימות' },
+  { id: 'fill',  icon: '📝', label: 'מלא טופס' },
+  { id: 'hist',  icon: '📁', label: 'היסטוריה' },
+];
+
+export default function Sidebar({ page, setPage, openCfg }) {
+  return (
+    <aside className="sidebar">
+      <div className="logo">🛡️ <span>HACCP</span></div>
+      <nav>
+        {NAV.map(n => (
+          <a key={n.id} className={page === n.id ? 'active' : ''} onClick={() => setPage(n.id)}>
+            {n.icon} <span>{n.label}</span>
+          </a>
+        ))}
+      </nav>
+      <div className="cfg-btn" onClick={openCfg}>⚙️ <span>הגדרות API</span></div>
+    </aside>
+  );
+}
+
+import { useState } from 'react';
+import { useApp } from '../../context/AppContext';
+
+export default function CCPModal({ editId, onClose }) {
+  const { ccps, users, saveCCP } = useApp();
+  const c = editId ? ccps.find(c => c.id === editId) : null;
+  const [id, setId] = useState(c?.id || '');
+  const [name, setName] = useState(c?.name || '');
+  const [desc, setDesc] = useState(c?.desc || '');
+  const [lim, setLim] = useState(c?.lim || '');
+  const [act, setAct] = useState(c?.act || '');
+  const [own, setOwn] = useState(c?.own || '');
+
+  function save() {
+    if (!id || !name) { alert('מזהה ושם חובה'); return; }
+    if (!editId && ccps.find(c => c.id === id)) { alert('מזהה קיים'); return; }
+    saveCCP({ id, name, desc, lim, act, own, active: true }, editId);
+    onClose();
+  }
+
+  return (
+    <div className="mo-overlay">
+      <div className="md">
+        <div className="mh"><span className="mt">{c ? '✏️ עריכת CCP' : '➕ CCP חדש'}</span><button className="mc" onClick={onClose}>✕</button></div>
+        <div className="fg2">
+          <div className="fg"><label className="fl">מזהה *</label><input className="fc" value={id} onChange={e => setId(e.target.value)} placeholder="CCP-01" disabled={!!editId} /></div>
+          <div className="fg"><label className="fl">שם *</label><input className="fc" value={name} onChange={e => setName(e.target.value)} /></div>
+        </div>
+        <div className="fg"><label className="fl">תיאור</label><textarea className="fc" value={desc} onChange={e => setDesc(e.target.value)} rows={2} /></div>
+        <div className="fg2">
+          <div className="fg"><label className="fl">גבול קריטי</label><input className="fc" value={lim} onChange={e => setLim(e.target.value)} placeholder="מקס׳ 4°C" /></div>
+          <div className="fg"><label className="fl">אחראי</label>
+            <select className="fc" value={own} onChange={e => setOwn(e.target.value)}>
+              <option value="">— בחר —</option>
+              {users.map(u => <option key={u.id} value={u.id}>{u.dn || u.ln}</option>)}
+            </select>
+          </div>
+        </div>
+        <div className="fg"><label className="fl">פעולה מתקנת</label><textarea className="fc" value={act} onChange={e => setAct(e.target.value)} rows={2} /></div>
+        <div className="mf"><button className="btn bo" onClick={onClose}>ביטול</button><button className="btn bp" onClick={save}>💾 שמור</button></div>
+      </div>
+    </div>
+  );
+}
+
+import { useState } from 'react';
+import { useApp, td, TOKEN } from '../../context/AppContext';
+
+export default function ConfigModal({ onClose }) {
+  const { cfg, saveCfg, api } = useApp();
+  const [url, setUrl] = useState(cfg.url);
+  const [token, setToken] = useState(cfg.token || TOKEN);
+  const [date, setDate] = useState(cfg.date || td());
+  const [status, setStatus] = useState('');
+
+  async function save() {
+    const newCfg = { url: url.replace(/\/$/, ''), token: token.trim(), date: date || td() };
+    saveCfg(newCfg);
+    setStatus('checking');
+    const r = await api('/mcp/whoami');
+    setStatus(r.ok
+      ? `✅ מחובר! חברה: ${r.d?.status_msg?.company || '—'}`
+      : `❌ ${r.err}`);
+  }
+
+  return (
+    <div className="mo-overlay">
+      <div className="md">
+        <div className="mh"><span className="mt">⚙️ הגדרות API</span><button className="mc" onClick={onClose}>✕</button></div>
+        <div className="fg"><label className="fl">כתובת שרת (Base URL)</label>
+          <input className="fc" value={url} onChange={e => setUrl(e.target.value)} placeholder="https://your-server:5000" /></div>
+        <div className="fg"><label className="fl">MCP Token</label>
+          <textarea className="fc" value={token} onChange={e => setToken(e.target.value)} rows={3} /></div>
+        <div className="fg"><label className="fl">תאריך ייחוס</label>
+          <input type="date" className="fc" value={date} onChange={e => setDate(e.target.value)} /></div>
+        {!url && <div className="alert aw">⚠️ הכנס כתובת שרת. ה-Token מוגדר אוטומטית.</div>}
+        {status === 'checking' && <div className="alert ai">🔄 בודק...</div>}
+        {status && status !== 'checking' && <div className={`alert ${status.startsWith('✅') ? 'as' : 'ar'}`}>{status}</div>}
+        <div className="mf">
+          <button className="btn bo" onClick={onClose}>ביטול</button>
+          <button className="btn bp" onClick={save}>💾 שמור והתחבר</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+import { useState, useRef } from 'react';
+import { useApp, td } from '../../context/AppContext';
+
+export default function FillModal({ formId, onClose }) {
+  const { forms, tasks, addSub } = useApp();
+  const form = forms.find(f => f.id === formId);
+  const fTasks = tasks.filter(t => (t.forms || []).includes(formId));
+  const [step, setStep] = useState(0);
+  const [ans, setAns] = useState({});
+  const [devNotes, setDevNotes] = useState({});
+
+  if (!form || !fTasks.length) return (
+    <div className="mo-overlay"><div className="md">
+      <div className="mh"><span className="mt">⚠️ שגיאה</span><button className="mc" onClick={onClose}>✕</button></div>
+      <p>אין משימות בטופס זה.</p>
+      <div className="mf"><button className="btn bp" onClick={onClose}>סגור</button></div>
+    </div></div>
+  );
+
+  const t = fTasks[step];
+  const n = fTasks.length;
+  const progress = ((step + 1) / n * 100).toFixed(0);
+
+  function isDeviation() {
+    if (!t.range || ans[step] == null) return false;
+    const [mn, mx] = t.range.split('-').map(Number);
+    return !isNaN(ans[step]) && (ans[step] < mn || ans[step] > mx);
+  }
+
+  function submit() {
+    const miss = fTasks.filter((t, i) => t.req && ans[i] == null);
+    if (miss.length) { alert('שדות חובה חסרים: ' + miss.map(t => t.name).join(', ')); return; }
+    const devs = fTasks.filter((t, i) => {
+      if (!t.range || ans[i] == null) return false;
+      const [mn, mx] = t.range.split('-').map(Number);
+      return !isNaN(ans[i]) && (ans[i] < mn || ans[i] > mx);
+    });
+    addSub({ id: Date.now() + '', fid: form.id, fn: form.name, date: new Date().toISOString(), ans: { ...ans }, devs: devs.map(t => t.name), status: devs.length ? 'deviation' : 'completed' });
+    onClose();
+    setTimeout(() => alert(devs.length ? `⚠️ נשמר עם ${devs.length} חריגות` : '✅ הטופס נשמר!'), 150);
+  }
+
+  return (
+    <div className="mo-overlay">
+      <div className="md" style={{ maxWidth: 540 }}>
+        <div className="mh"><span className="mt">📝 {form.name}</span><button className="mc" onClick={onClose}>✕</button></div>
+        <div className="fill-prog"><div className="fill-pb" style={{ width: progress + '%' }} /></div>
+        <div style={{ fontSize: '.76rem', color: 'var(--muted)', marginBottom: 3 }}>שאלה {step + 1} מתוך {n}</div>
+        <div className="fill-q">{t.q}</div>
+
+        {(t.at || ['text']).includes('checkbox') && (
+          <div>
+            {[['yes','✅ כן / בוצע'],['no','❌ לא / לא בוצע']].map(([v, l]) => (
+              <button key={v} className={`ao${ans[step] === v ? ' sel' : ''}`} onClick={() => setAns(a => ({ ...a, [step]: v }))}>{l}</button>
+            ))}
+          </div>
+        )}
+        {(t.at || []).includes('number') && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 8 }}>
+            <input type="number" className="fc" style={{ maxWidth: 140 }} value={ans[step] ?? ''} placeholder="הכנס מספר"
+              onChange={e => setAns(a => ({ ...a, [step]: parseFloat(e.target.value) }))} />
+            <span style={{ fontSize: '.82rem', color: 'var(--muted)' }}>{t.range ? 'טווח: ' + t.range + ' ' + (t.unit || '') : ''}</span>
+          </div>
+        )}
+        {(t.at || ['text']).includes('text') && (
+          <textarea className="fc" rows={3} style={{ marginTop: 8 }} value={ans[step] || ''}
+            onChange={e => setAns(a => ({ ...a, [step]: e.target.value }))} placeholder="הכנס תשובה..." />
+        )}
+
+        {isDeviation() && (
+          <div className="devbox" style={{ display: 'block' }}>
+            ⚠️ <strong>חריגה!</strong> {t.dev || 'פנה למנהל'}
+            <div className="fg" style={{ marginTop: 7 }}>
+              <label className="fl">הסבר חובה:</label>
+              <textarea className="fc" rows={2} value={devNotes[step] || ''} onChange={e => setDevNotes(d => ({ ...d, [step]: e.target.value }))} />
+            </div>
+          </div>
+        )}
+
+        <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
+          {step > 0 && <button className="btn bo" onClick={() => setStep(s => s - 1)}>→ הקודם</button>}
+          {step < n - 1 && <button className="btn bp" onClick={() => setStep(s => s + 1)}>← הבא</button>}
+          {step === n - 1 && <button className="btn bs" onClick={submit}>✅ שלח</button>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+import { useState } from 'react';
+import { useApp, fqL } from '../../context/AppContext';
+
+const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+
+export default function FormModal({ editId, onClose }) {
+  const { forms, users, ccps, saveForm } = useApp();
+  const f = editId ? forms.find(f => f.id === editId) : null;
+  const [id, setId] = useState(f?.id || '');
+  const [name, setName] = useState(f?.name || '');
+  const [desc, setDesc] = useState(f?.desc || '');
+  const [freq, setFreq] = useState(f?.freq || 'daily');
+  const [time, setTime] = useState(f?.time || '');
+  const [days, setDays] = useState(f?.days || []);
+  const [own, setOwn] = useState(f?.own || '');
+  const [selCcps, setSelCcps] = useState(f?.ccps || []);
+  const [wa, setWa] = useState(f?.wa || false);
+
+  function toggleDay(v) { setDays(prev => prev.includes(v) ? prev.filter(d => d !== v) : [...prev, v]); }
+  function toggleCcp(v) { setSelCcps(prev => prev.includes(v) ? prev.filter(c => c !== v) : [...prev, v]); }
+
+  function save() {
+    if (!id || !name) { alert('מזהה ושם חובה'); return; }
+    if (!editId && forms.find(f => f.id === id)) { alert('מזהה קיים'); return; }
+    saveForm({ id, name, desc, freq, time, days, own, ccps: selCcps, wa, active: true }, editId);
+    onClose();
+  }
+
+  return (
+    <div className="mo-overlay">
+      <div className="md" style={{ maxWidth: 660 }}>
+        <div className="mh"><span className="mt">{f ? '✏️ עריכת טופס' : '➕ טופס חדש'}</span><button className="mc" onClick={onClose}>✕</button></div>
+        <div className="fg2">
+          <div className="fg"><label className="fl">מזהה *</label><input className="fc" value={id} onChange={e => setId(e.target.value)} placeholder="FORM-01" disabled={!!editId} /></div>
+          <div className="fg"><label className="fl">שם *</label><input className="fc" value={name} onChange={e => setName(e.target.value)} /></div>
+        </div>
+        <div className="fg"><label className="fl">תיאור</label><input className="fc" value={desc} onChange={e => setDesc(e.target.value)} /></div>
+        <div className="fg2">
+          <div className="fg"><label className="fl">תדירות *</label>
+            <select className="fc" value={freq} onChange={e => setFreq(e.target.value)}>
+              {['shift','daily','weekly','monthly','quarterly'].map(v => <option key={v} value={v}>{fqL(v)}</option>)}
+            </select>
+          </div>
+          <div className="fg"><label className="fl">שעת מילוי</label><input type="time" className="fc" value={time} onChange={e => setTime(e.target.value)} /></div>
+        </div>
+        {(freq === 'weekly' || freq === 'monthly') && (
+          <div className="fg"><label className="fl">ימי ביצוע</label>
+            <div className="cbg">{DAYS.map((d, i) => (
+              <label key={i}><input type="checkbox" checked={days.includes(String(i))} onChange={() => toggleDay(String(i))} /> {d}</label>
+            ))}</div>
+          </div>
+        )}
+        <div className="fg2">
+          <div className="fg"><label className="fl">אחראי</label>
+            <select className="fc" value={own} onChange={e => setOwn(e.target.value)}>
+              <option value="">— בחר —</option>
+              {users.map(u => <option key={u.id} value={u.id}>{u.dn || u.ln}</option>)}
+            </select>
+          </div>
+          <div className="fg"><label className="fl">שיוך CCP</label>
+            <div className="cbg">{ccps.map(c => (
+              <label key={c.id}><input type="checkbox" checked={selCcps.includes(c.id)} onChange={() => toggleCcp(c.id)} /> {c.name}</label>
+            ))}</div>
+          </div>
+        </div>
+        <div className="fg"><label style={{ display: 'flex', alignItems: 'center', gap: 7, cursor: 'pointer' }}>
+          <input type="checkbox" checked={wa} onChange={e => setWa(e.target.checked)} /> תזכורת ווטסאפ לאחראי
+        </label></div>
+        <div className="mf"><button className="btn bo" onClick={onClose}>ביטול</button><button className="btn bp" onClick={save}>💾 שמור</button></div>
+      </div>
+    </div>
+  );
+}
+
+import { useState } from 'react';
+import { useApp, LS, TOKEN } from '../../context/AppContext';
+
+export default function NewUserModal({ onClose }) {
+  const { cfg, addUser, users, api } = useApp();
+  const [dn, setDn] = useState('');
+  const [ln, setLn] = useState('');
+  const [pw, setPw] = useState('');
+  const [phone, setPhone] = useState('');
+  const [role, setRole] = useState('agent');
+  const [lang, setLang] = useState('he');
+  const [hr, setHr] = useState('employee');
+  const [comment, setComment] = useState('');
+  const [result, setResult] = useState(null);
+  const [saving, setSaving] = useState(false);
+
+  async function save() {
+    if (!dn || !ln) { alert('שם תצוגה ושם כניסה חובה'); return; }
+    if (!pw || pw.length < 6) { alert('סיסמה חובה — לפחות 6 תווים'); return; }
+    setSaving(true); setResult(null);
+    let erpOk = false, erpId = null, erpMsg = '';
+
+    if (cfg.url && cfg.token) {
+      try {
+        const body = { display_name: dn, login_name: ln, password: pw, is_agent: role === 'agent' ? 1 : 0, is_driver: role === 'driver' ? 1 : 0, is_collector: role === 'collector' ? 1 : 0 };
+        if (phone) body.phone = phone;
+        if (comment) body.comment = comment;
+        const r = await fetch(cfg.url + '/mcp/agents/new', {
+          method: 'POST', headers: { Authorization: 'Bearer ' + cfg.token, 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+        });
+        const d = await r.json();
+        if (d.status === 'SUCCESS') { erpOk = true; erpId = d.status_msg?.agent_id; }
+        else erpMsg = d.status_msg || 'שגיאה לא ידועה';
+      } catch (e) { erpMsg = e.message; }
+    } else { erpMsg = 'לא מוגדר URL — נשמר מקומית'; }
+
+    if (users.find(u => u.ln === ln && !u.local_only)) { setResult({ ok: false, msg: 'שם כניסה כבר קיים ב-ERP' }); setSaving(false); return; }
+
+    addUser({ id: erpOk ? erpId : ('local_' + Date.now()), dn, ln, active: true, role, hr, lang, phone, local_only: !erpOk });
+    setResult({ ok: erpOk, msg: erpOk ? `✅ נוצר ב-ERP! מזהה: ${erpId}` : `⚠️ נשמר מקומית. סיבה: ${erpMsg}` });
+    setSaving(false);
+    if (erpOk) setTimeout(onClose, 1800);
+  }
+
+  return (
+    <div className="mo-overlay">
+      <div className="md" style={{ maxWidth: 560 }}>
+        <div className="mh"><span className="mt">➕ הוסף משתמש חדש</span><button className="mc" onClick={onClose}>✕</button></div>
+        <div className="fg2">
+          <div className="fg"><label className="fl">שם תצוגה *</label><input className="fc" value={dn} onChange={e => setDn(e.target.value)} placeholder="ישראל ישראלי" /></div>
+          <div className="fg"><label className="fl">שם כניסה *</label><input className="fc" value={ln} onChange={e => setLn(e.target.value)} placeholder="israel" dir="ltr" /></div>
+        </div>
+        <div className="fg2">
+          <div className="fg"><label className="fl">סיסמה *</label><input type="password" className="fc" value={pw} onChange={e => setPw(e.target.value)} placeholder="לפחות 6 תווים" /></div>
+          <div className="fg"><label className="fl">טלפון</label><input className="fc" value={phone} onChange={e => setPhone(e.target.value)} placeholder="05xxxxxxxx" /></div>
+        </div>
+        <div className="fg3">
+          <div className="fg"><label className="fl">תפקיד ב-ERP</label>
+            <select className="fc" value={role} onChange={e => setRole(e.target.value)}>
+              <option value="agent">סוכן</option><option value="driver">נהג</option><option value="collector">גובה</option>
+            </select></div>
+          <div className="fg"><label className="fl">שפה</label>
+            <select className="fc" value={lang} onChange={e => setLang(e.target.value)}>
+              <option value="he">🇮🇱 עברית</option><option value="ar">🇸🇦 ערבית</option>
+              <option value="ru">🇷🇺 רוסית</option><option value="en">🇬🇧 אנגלית</option>
+            </select></div>
+          <div className="fg"><label className="fl">הרשאת HACCP</label>
+            <select className="fc" value={hr} onChange={e => setHr(e.target.value)}>
+              <option value="employee">עובד</option><option value="manager">מנהל</option><option value="admin">מנהל-על</option>
+            </select></div>
+        </div>
+        <div className="fg"><label className="fl">הערה / רכב</label><input className="fc" value={comment} onChange={e => setComment(e.target.value)} placeholder="אופציונלי" /></div>
+        {result && <div className={`alert ${result.ok ? 'as' : 'aw'}`}>{result.msg}</div>}
+        <div className="mf">
+          <button className="btn bo" onClick={onClose}>ביטול</button>
+          <button className="btn bp" onClick={save} disabled={saving}>💾 שמור ושלח ל-ERP</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+import { useState } from 'react';
+import { useApp } from '../../context/AppContext';
+
+const ATYPES = [
+  { v: 'checkbox', l: '✅ צ׳ק בוקס' }, { v: 'number', l: '🔢 מספר' },
+  { v: 'text', l: '📝 טקסט' }, { v: 'photo', l: '📸 צילום' }, { v: 'file', l: '📎 מסמך' },
+];
+
+export default function TaskModal({ editId, onClose }) {
+  const { tasks, forms, saveTask } = useApp();
+  const t = editId ? tasks.find(t => t.id === editId) : null;
+  const [id, setId] = useState(t?.id || '');
+  const [name, setName] = useState(t?.name || '');
+  const [q, setQ] = useState(t?.q || '');
+  const [at, setAt] = useState(t?.at || []);
+  const [selForms, setSelForms] = useState(t?.forms || []);
+  const [range, setRange] = useState(t?.range || '');
+  const [unit, setUnit] = useState(t?.unit || '');
+  const [dev, setDev] = useState(t?.dev || '');
+  const [req, setReq] = useState(t?.req !== false);
+
+  function toggleAt(v) { setAt(prev => prev.includes(v) ? prev.filter(a => a !== v) : [...prev, v]); }
+  function toggleForm(v) { setSelForms(prev => prev.includes(v) ? prev.filter(f => f !== v) : [...prev, v]); }
+
+  function save() {
+    if (!id || !name || !q) { alert('מזהה, שם ושאלה חובה'); return; }
+    if (!editId && tasks.find(t => t.id === id)) { alert('מזהה קיים'); return; }
+    saveTask({ id, name, q, forms: selForms, at, range, unit, dev, req }, editId);
+    onClose();
+  }
+
+  return (
+    <div className="mo-overlay">
+      <div className="md" style={{ maxWidth: 660 }}>
+        <div className="mh"><span className="mt">{t ? '✏️ עריכת משימה' : '➕ משימה חדשה'}</span><button className="mc" onClick={onClose}>✕</button></div>
+        <div className="fg2">
+          <div className="fg"><label className="fl">מזהה *</label><input className="fc" value={id} onChange={e => setId(e.target.value)} placeholder="TASK-01" disabled={!!editId} /></div>
+          <div className="fg"><label className="fl">שם *</label><input className="fc" value={name} onChange={e => setName(e.target.value)} /></div>
+        </div>
+        <div className="fg"><label className="fl">שאלה / הוראה *</label><textarea className="fc" value={q} onChange={e => setQ(e.target.value)} rows={2} /></div>
+        <div className="fg"><label className="fl">שיוך לטפסים</label>
+          <div className="cbg">{forms.map(f => (
+            <label key={f.id}><input type="checkbox" checked={selForms.includes(f.id)} onChange={() => toggleForm(f.id)} /> {f.name}</label>
+          ))}</div>
+        </div>
+        <div className="fg"><label className="fl">סוג תשובה</label>
+          <div className="cbg">{ATYPES.map(a => (
+            <label key={a.v}><input type="checkbox" checked={at.includes(a.v)} onChange={() => toggleAt(a.v)} /> {a.l}</label>
+          ))}</div>
+        </div>
+        <div className="fg2">
+          <div className="fg"><label className="fl">טווח תקין</label><input className="fc" value={range} onChange={e => setRange(e.target.value)} placeholder="2-4" /></div>
+          <div className="fg"><label className="fl">יחידה</label><input className="fc" value={unit} onChange={e => setUnit(e.target.value)} placeholder="°C" /></div>
+        </div>
+        <div className="fg"><label className="fl">הוראה בחריגה</label><input className="fc" value={dev} onChange={e => setDev(e.target.value)} placeholder="פנה למנהל" /></div>
+        <div className="fg"><label style={{ display: 'flex', alignItems: 'center', gap: 7, cursor: 'pointer' }}>
+          <input type="checkbox" checked={req} onChange={e => setReq(e.target.checked)} /> שדה חובה
+        </label></div>
+        <div className="mf"><button className="btn bo" onClick={onClose}>ביטול</button><button className="btn bp" onClick={save}>💾 שמור</button></div>
+      </div>
+    </div>
+  );
+}
+
+import { useState } from 'react';
+import { useApp } from '../../context/AppContext';
+
+const RLBL = { agent: 'סוכן', driver: 'נהג', collector: 'גובה' };
+
+export default function WAModal({ userId, onClose }) {
+  const { users, tasks, updateUser } = useApp();
+  const u = users.find(x => x.id === userId);
+  const [phone, setPhone] = useState(u?.phone || '');
+  const [taskId, setTaskId] = useState('');
+  const [msg, setMsg] = useState(u?.dn ? `שלום ${u.dn},\n` : '');
+
+  function onTaskChange(tid) {
+    setTaskId(tid);
+    if (!tid) return;
+    const t = tasks.find(t => t.id === tid);
+    if (!t) return;
+    let m = `שלום ${u?.dn || ''},\nנדרשת לבצע משימה: "${t.name}"\n\n${t.q}`;
+    if (t.range) m += `\nטווח תקין: ${t.range}${t.unit ? ' ' + t.unit : ''}`;
+    if (t.dev) m += `\nבחריגה: ${t.dev}`;
+    setMsg(m.trim());
+  }
+
+  function send() {
+    const clean = phone.replace(/\D/g, '');
+    if (!clean) { alert('הכנס מספר טלפון'); return; }
+    if (!msg.trim()) { alert('הכנס הודעה'); return; }
+    if (u) updateUser(u.id, { phone: clean });
+    const intl = clean.startsWith('0') ? '972' + clean.slice(1) : clean;
+    window.open('https://wa.me/' + intl + '?text=' + encodeURIComponent(msg), '_blank');
+    onClose();
+  }
+
+  if (!u) return null;
+
+  return (
+    <div className="mo-overlay">
+      <div className="md" style={{ maxWidth: 500 }}>
+        <div className="mh"><span className="mt">📱 שלח משימה ל-WhatsApp</span><button className="mc" onClick={onClose}>✕</button></div>
+        <div style={{ background: '#f0f8f0', padding: '10px 14px', borderRadius: 8, marginBottom: 14, fontSize: '.9rem', border: '1px solid #9dd6b5' }}>
+          <strong>{u.dn || u.ln}</strong> &nbsp;|&nbsp; {RLBL[u.role] || '—'} &nbsp;|&nbsp;
+          {u.active ? <span className="badge bg">פעיל</span> : <span className="badge bgr">לא פעיל</span>}
+        </div>
+        <div className="fg"><label className="fl">📞 מספר טלפון</label>
+          <input className="fc" value={phone} onChange={e => setPhone(e.target.value)} placeholder="0521234567" />
+          <div style={{ fontSize: '.76rem', color: 'var(--muted)', marginTop: 3 }}>ללא רווחים ומקפים — יישמר לפרופיל.</div>
+        </div>
+        <div className="fg"><label className="fl">בחר משימה לשליחה (אופציונלי)</label>
+          <select className="fc" value={taskId} onChange={e => onTaskChange(e.target.value)}>
+            <option value="">— הודעה חופשית —</option>
+            {tasks.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
+          </select>
+        </div>
+        <div className="fg"><label className="fl">הודעה</label>
+          <textarea className="fc" rows={5} value={msg} onChange={e => setMsg(e.target.value)} />
+        </div>
+        <div className="mf">
+          <button className="btn bo" onClick={onClose}>ביטול</button>
+          <button className="btn bs" onClick={send}>📱 פתח WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+import { useApp } from '../../context/AppContext';
+
+export default function CCPs({ openCCP }) {
+  const { ccps, users, delCCP } = useApp();
+  return (
+    <div>
+      <div className="ph">
+        <div><div className="pt">📍 נקודות בקרה (CCP)</div></div>
+        <button className="btn bp" onClick={() => openCCP(null)}>➕ CCP חדש</button>
+      </div>
+      <div className="card"><div className="tw"><table>
+        <thead><tr><th>מזהה</th><th>שם</th><th>גבול קריטי</th><th>אחראי</th><th>תיאור</th><th>פעיל</th><th>פעולות</th></tr></thead>
+        <tbody>
+          {!ccps.length ? <tr className="er"><td colSpan={7}>אין CCPs</td></tr> :
+          ccps.map(c => {
+            const own = users.find(u => u.id == c.own);
+            return (
+              <tr key={c.id}>
+                <td><strong>{c.id}</strong></td><td>{c.name}</td><td>{c.lim || '—'}</td>
+                <td>{own ? own.dn : '—'}</td>
+                <td style={{ maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.desc || '—'}</td>
+                <td><span className="badge bg">פעיל</span></td>
+                <td>
+                  <button className="btn bo bsm" onClick={() => openCCP(c.id)}>✏️</button>{' '}
+                  <button className="btn bd bsm" onClick={() => { if (confirm('מחק CCP ' + c.id + '?')) delCCP(c.id); }}>🗑️</button>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table></div></div>
+    </div>
+  );
+}
+
+import { useState, useEffect } from 'react';
+import { useApp, td, fqL, isDue } from '../../context/AppContext';
+
+export default function Dashboard({ openCfg }) {
+  const { cfg, forms, subs, ccps, api } = useApp();
+  const [apiStatus, setApiStatus] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const today = td();
+  const af = forms.filter(f => f.active !== false);
+  const ts = subs.filter(s => s.date?.slice(0, 10) === today);
+  const done = new Set(ts.map(s => s.fid));
+  const pend = af.filter(f => !done.has(f.id) && isDue(f));
+
+  useEffect(() => { loadApi(); }, []);
+
+  async function loadApi() {
+    if (!cfg.url) return;
+    setLoading(true);
+    const r = await api('/mcp/whoami');
+    setApiStatus(r);
+    setLoading(false);
+  }
+
+  return (
+    <div>
+      <div className="ph">
+        <div><div className="pt">📊 לוח בקרה</div>
+          <div className="ps">{new Date().toLocaleDateString('he-IL', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</div>
+        </div>
+        <button className="btn bp" onClick={loadApi}>🔄 רענן</button>
+      </div>
+
+      <div className="stats">
+        <div className="sc b"><div className="n">{af.length}</div><div className="l">טפסים פעילים</div></div>
+        <div className="sc g"><div className="n">{ts.length}</div><div className="l">מולאו היום</div></div>
+        <div className="sc o"><div className="n">{pend.length}</div><div className="l">ממתינים</div></div>
+        <div className="sc r"><div className="n">{af.filter(f => !done.has(f.id) && isDue(f) && ts.length > 0).length}</div><div className="l">פגומים</div></div>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+        <div className="card">
+          <div className="ct">⚠️ ממתין לביצוע</div>
+          {pend.length ? pend.map(f => (
+            <div key={f.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid #eee' }}>
+              <span>📋 {f.name} <span className="badge bb">{fqL(f.freq)}</span></span>
+            </div>
+          )) : <div style={{ color: 'var(--success)' }}>✅ הכל בוצע!</div>}
+        </div>
+        <div className="card">
+          <div className="ct">📍 מצב CCPs</div>
+          {ccps.length ? ccps.slice(0, 5).map(c => (
+            <div key={c.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 0', borderBottom: '1px solid #eee' }}>
+              <span><strong>{c.id}</strong> {c.name}</span>
+              <span className="badge bg">פעיל</span>
+            </div>
+          )) : <div style={{ color: 'var(--muted)' }}>לא הוגדרו CCPs</div>}
+        </div>
+      </div>
+
+      <div className="card">
+        <div className="ct">📡 חיבור API</div>
+        {!cfg.url ? (
+          <div className="alert aw">⚠️ חסר URL. <button className="btn bp bsm" onClick={openCfg} style={{ marginRight: 8 }}>⚙️ הגדר</button></div>
+        ) : loading ? (
+          <div className="sp" />
+        ) : apiStatus?.ok ? (
+          <div className="alert as">
+            ✅ מחובר | חברה: <strong>{apiStatus.d?.status_msg?.company || '—'}</strong>
+            {' | '}יצירה:{apiStatus.d?.status_msg?.permissions?.can_create ? '✅' : '❌'}
+            {' '}עדכון:{apiStatus.d?.status_msg?.permissions?.can_modify ? '✅' : '❌'}
+            {' '}נתונים:{apiStatus.d?.status_msg?.permissions?.can_read_data ? '✅' : '❌'}
+          </div>
+        ) : apiStatus ? (
+          <div className="alert ar">❌ {apiStatus.err}</div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+import { useApp, td, fqL, isDue } from '../../context/AppContext';
+
+export default function Fill({ openFill }) {
+  const { forms, tasks, subs } = useApp();
+  const af = forms.filter(f => f.active !== false);
+  const today = td();
+
+  return (
+    <div>
+      <div className="ph"><div><div className="pt">📝 מלא טופס</div></div></div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px,1fr))', gap: 14 }}>
+        {!af.length ? <div style={{ color: 'var(--muted)' }}>אין טפסים פעילים</div> :
+        af.map(f => {
+          const ts = tasks.filter(t => (t.forms || []).includes(f.id));
+          const done = subs.find(s => s.fid === f.id && s.date?.slice(0, 10) === today);
+          return (
+            <div key={f.id} className="card" style={{ border: `2px solid ${done ? 'var(--success)' : 'var(--border)'}` }}>
+              <div style={{ fontWeight: 700, marginBottom: 5 }}>{f.name}</div>
+              <div style={{ fontSize: '.78rem', color: 'var(--muted)', marginBottom: 10 }}>{fqL(f.freq)} • {ts.length} משימות</div>
+              {done
+                ? <span className="badge bg">✅ בוצע היום</span>
+                : <button className="btn bp" onClick={() => openFill(f.id)}>📝 מלא עכשיו</button>
+              }
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
